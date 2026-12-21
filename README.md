@@ -88,3 +88,46 @@ Finds the overlap width and height of two zones with `min`/`max`. The zones over
 Branches on season, then on temperature bands: Summer gives High Cool / Eco Cool / Fan Only and Winter gives High Heat / Eco Heat / Fan Only. It also shows a recommended target temperature for the mode.
 
 **Sample:** Summer, 26 C gives Mode Eco Cool.
+
+---
+
+## Day 3
+
+| # | Problem | File | Concepts |
+|---|---------|------|----------|
+| 10 | Combined Access Rights Checker (View, Edit, Delete) | [q10_access_rights_checker.py](Day3/q10_access_rights_checker.py) | Bit flags, bitwise AND |
+| 11 | University Ending Score & Honors Standing Converter | [q11_honors_standing_converter.py](Day3/q11_honors_standing_converter.py) | Percentage, subject floors, `min()` |
+| 12 | Water Supply Meter Tiered Commercial Bill | [q12_water_bill_calculator.py](Day3/q12_water_bill_calculator.py) | Progressive slabs, rebate / levy |
+| 13 | Exact Change Coin & Note Minimum Breakdown | [q13_exact_change_breakdown.py](Day3/q13_exact_change_breakdown.py) | Greedy algorithm, `//` and `%` |
+| 14 | Train Arrival 24-Hour Time Addition With Day Wrap | [q14_train_arrival_time.py](Day3/q14_train_arrival_time.py) | Time arithmetic, day rollover |
+| 15 | Parcel Delivery Priority Lane Score Assigner | [q15_parcel_priority_score.py](Day3/q15_parcel_priority_score.py) | Additive scoring, tier thresholds |
+
+### Q10. Access Rights Checker
+Decodes a permission code where View = 1, Edit = 2 and Delete = 4. Each right is checked on its own with `code & flag`.
+
+**Sample:** Code 5 gives View: Yes, Edit: No, Delete: Yes.
+
+### Q11. Honors Standing Converter
+Turns 3 marks into a percentage and a 10-point score. Any subject below 40 is a Fail. Distinction needs a score ≥ 8.5 and every subject ≥ 50. Otherwise it's First Division (≥ 6.0), Pass (≥ 4.0) or Fail.
+
+**Sample:** 92, 88, 90 gives 90.00%, 9.00/10 and First Division with Distinction.
+
+### Q12. Water Supply Tiered Bill
+Charges the first 20 kL at Rs 15, the next 30 kL at Rs 28 and the rest at Rs 42. Usage under 15 kL gets a Rs 100 rebate; usage above 60 kL pays a 12% levy.
+
+**Sample:** 65 kL gives Usage Charge Rs 1770.00, Levy Rs 212.40 and Total Rs 1982.40.
+
+### Q13. Exact Change Breakdown
+Breaks the change into the fewest notes and coins (500 down to 1) using a greedy method with integer division and remainder.
+
+**Sample:** Paid Rs 2000, fare Rs 637 gives Rs 1363: 500x2 | 200x1 | 100x1 | 50x1 | 10x1 | 2x1 | 1x1.
+
+### Q14. Train Arrival Time
+Converts the departure time to minutes, adds the journey, then uses `// 1440` for the days ahead and `% 1440` for the arrival clock time.
+
+**Sample:** 22:45 + 195 minutes gives Arrival Time 02:00 (+1 day).
+
+### Q15. Parcel Priority Score
+Adds points for fragile (+40), perishable (+50), express (+30) and distance over 200 km (+20), then assigns Tier-1 Urgent (≥ 80), Tier-2 Fast (≥ 40) or Tier-3 Standard.
+
+**Sample:** Fragile, express, 250 km gives Score 90 and Tier-1 Urgent.
