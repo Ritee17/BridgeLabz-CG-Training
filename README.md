@@ -51,3 +51,40 @@ Finds the next calendar date, handling 30- and 31-day months, leap-year February
 Computes the smaller angle (0–180°) between the hour and minute hands using hour angle = (hour % 12) × 30 + minute × 0.5 and minute angle = minute × 6.
 
 **Sample:** 3:30 gives 75.0 degrees.
+
+---
+
+## Day 2
+
+| # | Problem | File | Concepts |
+|---|---------|------|----------|
+| 5 | Three-Factor Loan Approval Risk Tier Screener | [q5_loan_approval_screener.py](Day2/q5_loan_approval_screener.py) | Priority-ordered conditions, compound logic |
+| 6 | Quadratic Equation Roots Nature and Value Finder | [q6_quadratic_roots_finder.py](Day2/q6_quadratic_roots_finder.py) | Discriminant, `math.sqrt`, case handling |
+| 7 | Hotel Room Tariff With Season, Weekend & Breakfast Rules | [q7_hotel_room_tariff.py](Day2/q7_hotel_room_tariff.py) | Dictionary lookup, optional add-ons |
+| 8 | Warehouse Four-Corner Overlap Rectangle Checker | [q8_rectangle_overlap_checker.py](Day2/q8_rectangle_overlap_checker.py) | Coordinate geometry, `min`/`max` |
+| 9 | Smart Thermostat Seasonal Energy Mode Selector | [q9_thermostat_mode_selector.py](Day2/q9_thermostat_mode_selector.py) | Nested branching, temperature bands |
+
+### Q5. Loan Approval Risk Tier Screener
+Classifies an application as Rejected (score < 600), Prime 9.0% (score ≥ 750 and debt ≤ 40%), Standard 11.5% (score 600–749, debt ≤ 35% and income ≥ Rs 400000) or Manual Review, checked in that order.
+
+**Sample:** Score 780, income Rs 900000, debt 32% gives Approved (Prime 9.0%).
+
+### Q6. Quadratic Roots Finder
+Uses the discriminant D = b² − 4ac to report two real roots, one repeated root or complex roots, printing real roots to two decimal places.
+
+**Sample:** a = 1, b = −5, c = 6 gives Discriminant 1.00, Two Real Roots, 3.00 and 2.00.
+
+### Q7. Hotel Room Tariff
+Applies a 25% peak-season uplift to the room's base rate (S: 2500, D: 4000, U: 7000), adds Rs 500 for weekends and Rs 350 for breakfast per night, then multiplies by the number of nights.
+
+**Sample:** Deluxe, 3 nights, peak, weekend, breakfast gives Nightly Rate Rs 5850.00 and 3-Night Total Rs 17550.00.
+
+### Q8. Rectangle Overlap Checker
+Finds the overlap width and height of two zones with `min`/`max`. The zones overlap only when both are positive, so zones that just touch at an edge don't count.
+
+**Sample:** (0,0)–(5,5) and (3,3)–(8,8) gives Overlap Yes, Area 4 sq.m.
+
+### Q9. Thermostat Mode Selector
+Branches on season, then on temperature bands: Summer gives High Cool / Eco Cool / Fan Only and Winter gives High Heat / Eco Heat / Fan Only. It also shows a recommended target temperature for the mode.
+
+**Sample:** Summer, 26 C gives Mode Eco Cool.
